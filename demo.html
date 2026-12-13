@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags for HTML5 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script language="" javascript">
+        function start() {
+            var inputColor = prompt("Enter a color name for the background of this page", "");
+            document.body.style.backgroundColor = inputColor;
+        }
+
+        function Square(num) {
+            var new_num = num * num;
+            return new_num;
+        }
+
+        function emptyvalidation() {
+            if (document.frmOrder.pwdcnumber.value == "") {
+                alert("You must enter a credit card number");
+                document.frmOrder.pwdcnumber.focus();
+                return false;
+            }
+            else if (document.frmOrder.txtqty.value == "") {
+                alert("You must enter a quantity");
+                document.frmOrder.txtqty.focus();
+                return false;
+            }
+            
+            return true;  
+        }
+
+
+        function myAlert() {
+            alert("this is a test");
+        }
+
+        function handleEnter(value) {
+            alert("You entered: " + value);
+        }
+
+        // Use prompt to get the user's favorite movie
+        let movie = prompt("What is your favorite movie?");
+
+        if (movie.length < 1) {
+            alert("You did not enter a movie.");
+        }
+        else {
+            alert("You said: " + movie);
+        }
+
+        let input = prompt("Enter your age: ");
+        let age = Number(input);
+
+        if (age >= 16) {
+            alert("Take your test so you can drive!");
+        }
+        else {
+            alert("You are too young to drive.");
+        }
+
+        if (age < 18) {
+            document.write("You are a child since you are " + age + " years old");
+            document.write("test1");
+            document.writeln("test2");     // ln like "line"
+
+        }
+        else {
+            document.write("You are an adult since you are " + age + " years old");
+        }
+
+
+
+        // create a flag and set it “down” or false
+        let success = false;
+
+        // loop until user enters password or runs out of tries
+        for (i = 0; i < 3; i++) {
+            let pass = prompt("Enter your password: ");
+            if (pass == "Lov3Hawaii!") {
+                // flip the flag and welcome the user to the secure system!
+                success = true;
+                alert("Welcome to the system!");
+                break;          // break out of the loop
+            }
+        }
+
+        // if success is still false, rickroll the hacker!
+        if (success == false)
+            location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+    </script>
+</head>
+
+<body onload="start()">
+    <br>
+    <script>
+        var n = 5;
+        document.write("Square is " + Square(n)); 
+    </script>
+
+
+    <br>
+    <input type="text" name="txtqty" id="txtqty" size="3" onclick="myAlert();">
+
+
+
+    <input type="text" onkeydown="if (event.key === 'Enter') {
+        event.preventDefault();
+        handleEnter(this.value);
+    }">
+
+<form name="frmOrder" onsubmit="return emptyvalidation()">
+    <label for="pwdcnumber">CC:</label>
+    <input type="text" name="pwdcnumber" id="pwdcnumber" size="3">
+    <label for="txtqty">Qty:</label>
+    <input type="text" name="txtqty" id="txtqty" size="3">
+    <button type="submit">Submit Order</button>
+</form>
+</body>
+
+</html>
